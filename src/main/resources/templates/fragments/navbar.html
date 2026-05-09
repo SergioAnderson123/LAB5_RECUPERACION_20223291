@@ -2,9 +2,8 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
 <nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark">
-
     <div class="container-fluid">
-        <a class="navbar-brand" href="/static">Sistema de facturación electrónica</a>
+        <a class="navbar-brand" href="/">Sistema de facturación electrónica</a>
         <button class="navbar-toggler" type="button"
                 data-bs-toggle="collapse" data-bs-target="#navbarNav">
             <span class="navbar-toggler-icon"></span>
@@ -12,16 +11,17 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
-                    <a class="nav-link" th:href="@{/templates/customer}">Clientes</a>
+                    <a class="nav-link" th:href="@{/}">Inicio</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" th:href="@{/templates/Product}">Productos</a>
+                    <a class="nav-link" th:href="@{/customer}">Clientes</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" th:href="@{/templates/Comprobantes}">Comprobantes</a>
+                    <a class="nav-link" th:href="@{/product}">Productos</a>
                 </li>
-
-
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/invoice}">Comprobantes</a>
+                </li>
             </ul>
         </div>
     </div>

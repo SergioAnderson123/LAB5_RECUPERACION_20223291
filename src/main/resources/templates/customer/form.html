@@ -6,34 +6,38 @@
     <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"/>
     <title>Formulario Cliente</title>
 </head>
-
 <body>
 
 <nav th:replace="~{fragments/navbar :: navbar}"></nav>
 
 <main>
     <div class="container px-4 py-5">
-        <h1 class="pb-2 border-bottom" th:text="${accion} + ' Clientes'"></h1>
+        <h1 class="pb-2 border-bottom" th:text="${accion} + ' cliente'">Cliente</h1>
 
-        <form method="post" th:action="@{/customer/save}" th:object="${customer}" class="mt-4">
+        <form method="post" th:action="@{/customer/save}"
+              th:object="${customer}" class="mt-4">
             <input type="hidden" th:field="*{id}"/>
 
             <div class="mb-3">
-                <label class="form-label">Nombre Completo</label>
+                <label class="form-label">Nombre completo</label>
                 <input type="text" class="form-control" th:field="*{name}"
                        th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'"/>
                 <div class="invalid-feedback" th:errors="*{name}"></div>
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Tipo de Documento (DNI o RUC)</label>
-                <input type="text" class="form-control" th:field="*{documentType}"
-                       th:classappend="${#fields.hasErrors('documentType')} ? 'is-invalid'"/>
+                <label class="form-label">Tipo de documento</label>
+                <select class="form-select" th:field="*{documentType}"
+                        th:classappend="${#fields.hasErrors('documentType')} ? 'is-invalid'">
+                    <option value="">Selecciona un tipo</option>
+                    <option value="DNI">DNI</option>
+                    <option value="RUC">RUC</option>
+                </select>
                 <div class="invalid-feedback" th:errors="*{documentType}"></div>
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Numero de Documento</label>
+                <label class="form-label">Número de documento</label>
                 <input type="text" class="form-control" th:field="*{document}"
                        th:classappend="${#fields.hasErrors('document')} ? 'is-invalid'"/>
                 <div class="invalid-feedback" th:errors="*{document}"></div>
@@ -41,7 +45,6 @@
 
             <button type="submit" class="btn btn-primary">Guardar</button>
             <a class="btn btn-secondary ms-2" th:href="@{/customer}">Cancelar</a>
-
         </form>
     </div>
 </main>

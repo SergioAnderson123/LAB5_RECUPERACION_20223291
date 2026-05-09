@@ -26,31 +26,62 @@ public class ClienteController {
     }
 
     @GetMapping("/new")
-    public String nuevoCliente(Model model) {
-        model.addAttribute("cliente", new Customer());
+    public String nuevoCliente(@ModelAttribute("customer") Customer customer , Model model) {
         model.addAttribute("accion", "Crear");
         return "customer/form";
     }
 
     @GetMapping("/edit")
-    public String editarCliente(@RequestParam("id") int id, Model model) {
+    public String editarCliente(@RequestParam("id") int id,
+                                @ModelAttribute("customer") Customer customer,
+                                Model model) {
 
-        Customer customer = clienteRepository.findById(id).orElse(null);
-        if (customer == null) return "redirect:/customer";
-        model.addAttribute("customer", customer);
+        Customer existente = clienteRepository.findById(id).orElse(null);
+        if (existente == null) return "redirect:/customer";
+        // Copiamos los datos al ModelAttribute
+        customer.setId(existente.getId());
+        customer.setName(existente.getName());
+        customer.setDocumentType(existente.getDocumentType());
+        customer.setDocument(existente.getDocument());
         model.addAttribute("accion", "Editar");
         return "customer/form";
+
     }
 
     @PostMapping("/save")
-    public String guardarCliente(@Valid @ModelAttribute Customer customer,
-                                 BindingResult result,
+    public String guardarCliente(@Valid @ModelAttribute("customer") Customer customer,
+                                 BindingResult bindingResult,
                                  Model model,
                                  RedirectAttributes attr) {
-        if (result.hasErrors()) {
+
+        // Validación DNI/RUC según tipo
+        if (!bindingResult.hasFieldErrors("document") &&
+                !bindingResult.hasFieldErrors("documentType")) {
+
+            if ("DNI".equals(customer.getDocumentType()) &&
+                    !customer.getDocument().matches("\\d{8}")) {
+                bindingResult.rejectValue("document", "error.document",
+                        "DNI debe tener exactamente 8 dígitos numéricos");
+            }
+            if ("RUC".equals(customer.getDocumentType()) &&
+                    !customer.getDocument().matches("\\d{11}")) {
+                bindingResult.rejectValue("document", "error.document",
+                        "RUC debe tener exactamente 11 dígitos numéricos");
+            }
+
+            // Validación documento único
+            Customer existente = clienteRepository.findByDocument(customer.getDocument());
+            if (existente != null && !existente.getId().equals(customer.getId())) {
+                bindingResult.rejectValue("document", "error.document",
+                        "Este número de documento ya está registrado");
+            }
+        }
+
+        if (bindingResult.hasErrors()) {
             model.addAttribute("accion", customer.getId() == null ? "Crear" : "Editar");
             return "customer/form";
         }
+
         clienteRepository.save(customer);
         attr.addFlashAttribute("mensaje", "Cliente guardado correctamente");
         return "redirect:/customer";
@@ -62,12 +93,5 @@ public class ClienteController {
         attr.addFlashAttribute("mensaje", "Cliente eliminado correctamente");
         return "redirect:/customer";
     }
-
-
-
-
-
-
-
 
 }
