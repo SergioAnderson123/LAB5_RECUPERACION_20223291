@@ -1,8 +1,7 @@
 package org.example.lab5_20223291.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -18,15 +17,17 @@ public class Product {
     @Column(name = "id", nullable = false)
     private Integer id;
 
-    @NotNull
+    @NotBlank(message = "El nombre es obligatorio")
     @Column(name = "name", nullable = false, length = 100)
     private String name;
 
-    @NotNull
+    @NotNull(message = "El precio es obligatorio")
+    @Positive(message = "El precio debe ser mayor a 0")
     @Column(name = "price", nullable = false)
     private Double price;
 
-    @NotNull
+    @NotNull(message = "El stock es obligatorio")
+    @Min(value = 0, message = "El stock debe ser mayor o igual a 0")
     @Column(name = "stock", nullable = false)
     private Integer stock;
 
