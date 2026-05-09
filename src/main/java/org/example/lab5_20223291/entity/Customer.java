@@ -1,6 +1,7 @@
 package org.example.lab5_20223291.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
@@ -18,16 +19,15 @@ public class Customer {
     @Column(name = "id", nullable = false)
     private Integer id;
 
-
-    @NotNull
+    @NotBlank(message = "El nombre es obligatorio")
     @Column(name = "name", nullable = false, length = 100)
     private String name;
 
-    @NotNull
+    @NotBlank(message = "El tipo de documento es obligatorio")
     @Column(name = "document", nullable = false, length = 11)
     private String document;
 
-    @NotNull
+    @NotBlank(message = "El número de documento es obligatorio")
     @Column(name = "document_type", nullable = false, length = 10)
     private String documentType;
 
