@@ -89,8 +89,13 @@ public class ClienteController {
 
     @GetMapping("/delete")
     public String eliminarCliente(@RequestParam("id") int id, RedirectAttributes attr) {
-        clienteRepository.deleteById(id);
-        attr.addFlashAttribute("mensaje", "Cliente eliminado correctamente");
+        try {
+            clienteRepository.deleteById(id);
+            attr.addFlashAttribute("mensaje", "Cliente eliminado correctamente");
+        } catch (Exception e) {
+            attr.addFlashAttribute("error",
+                    "No se puede eliminar el cliente porque tiene comprobantes asociados");
+        }
         return "redirect:/customer";
     }
 
